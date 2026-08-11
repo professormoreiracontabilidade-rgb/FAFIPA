@@ -4,37 +4,162 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Questões de Contabilidade de Custos - Professor Moreira</title>
+
 <style>
   *{box-sizing:border-box}
-  body{font-family:Arial,Helvetica,sans-serif;background:#ececec;color:#111;margin:0}
-  .toolbar{max-width:210mm;margin:12px auto 0;display:flex;justify-content:flex-end}
-  .toolbar button{padding:10px 16px;border:0;border-radius:8px;background:#111;color:#fff;font-weight:700;cursor:pointer}
-  .pagina{width:210mm;min-height:297mm;margin:10mm auto;background:#fff;padding:13mm 14mm 15mm;box-shadow:0 2px 12px rgba(0,0,0,.12)}
-  .cabecalho{text-align:center;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}
-  .cabecalho h1{font-size:18pt;margin:0 0 4px}
-  .cabecalho h2{font-size:12pt;margin:0;font-weight:600}
-  .questao{break-inside:avoid;page-break-inside:avoid;margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid #b8b8b8}
-  .banca{font-size:9.5pt;font-weight:700;border-top:1.4px solid #111;border-bottom:1.4px solid #111;padding:5px 4px;margin-bottom:7px}
-  .conteudo{font-size:10.5pt;line-height:1.34}
-  .conteudo p{margin:5px 0}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#ececec;
+    color:#111;
+    overflow-x:hidden;
+  }
+
+  .toolbar{
+    max-width:186mm;
+    margin:10px auto 0;
+    display:flex;
+    justify-content:flex-end;
+    padding:0 3mm;
+  }
+  .toolbar button{
+    padding:10px 16px;border:0;border-radius:8px;
+    background:#111;color:#fff;font-weight:700;cursor:pointer
+  }
+
+  .pagina{
+    width:186mm;
+    max-width:186mm;
+    min-height:270mm;
+    margin:8mm auto;
+    background:#fff;
+    padding:10mm 11mm 12mm;
+    box-shadow:0 2px 12px rgba(0,0,0,.12);
+    overflow:hidden;
+  }
+
+  .cabecalho{
+    text-align:center;border-bottom:2px solid #111;
+    padding-bottom:6px;margin-bottom:10px
+  }
+  .cabecalho h1{font-size:16pt;margin:0 0 4px;line-height:1.15}
+  .cabecalho h2{font-size:11pt;margin:0;font-weight:600}
+
+  .questao{
+    break-inside:avoid;
+    page-break-inside:avoid;
+    margin:0 0 12px;
+    padding:0 0 9px;
+    border-bottom:1px solid #b8b8b8;
+    width:100%;
+    max-width:100%;
+    overflow:hidden;
+  }
+
+  .banca{
+    font-size:9pt;font-weight:700;
+    border-top:1.2px solid #111;border-bottom:1.2px solid #111;
+    padding:4px 3px;margin-bottom:6px;
+    overflow-wrap:anywhere;
+  }
+
+  .conteudo{
+    font-size:10pt;
+    line-height:1.28;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow-wrap:anywhere;
+    word-wrap:break-word;
+  }
+  .conteudo p{margin:4px 0}
   .conteudo strong{font-weight:700}
-  .conteudo table{width:100%;border-collapse:collapse;margin:7px 0;font-size:9.5pt}
-  .conteudo th,.conteudo td{border:1px solid #555;padding:4px 5px;vertical-align:top}
-  .conteudo ul,.conteudo ol{margin:6px 0 6px 22px;padding:0}
+
+  .conteudo pre{
+    display:block;
+    width:100%;
+    max-width:100%;
+    margin:4px 0;
+    padding:0;
+    white-space:pre-wrap !important;
+    overflow-wrap:anywhere !important;
+    word-wrap:break-word !important;
+    word-break:break-word;
+    overflow:hidden;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:inherit;
+    line-height:inherit;
+    tab-size:2;
+  }
+  .conteudo code{
+    font-family:Arial,Helvetica,sans-serif;
+    white-space:inherit;
+    overflow-wrap:anywhere !important;
+    word-wrap:break-word !important;
+    word-break:break-word;
+  }
+
+  .conteudo table{
+    width:100% !important;
+    max-width:100% !important;
+    table-layout:fixed;
+    border-collapse:collapse;
+    margin:6px 0;
+    font-size:8.6pt;
+  }
+  .conteudo th,.conteudo td{
+    border:1px solid #555;
+    padding:3px 4px;
+    vertical-align:top;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+
+  .conteudo ul,.conteudo ol{margin:5px 0 5px 18px;padding:0}
+
   .gabarito{break-before:page;page-break-before:always}
-  .gabarito h2{font-size:16pt;margin:0 0 12px;text-align:center}
-  .grade-gabarito{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 14px;font-size:11pt}
+  .gabarito h2{font-size:15pt;margin:0 0 10px;text-align:center}
+  .grade-gabarito{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:6px 10px;
+    font-size:10pt;
+  }
   .grade-gabarito span{border-bottom:1px solid #aaa;padding:3px 0}
-  .rodape{margin-top:18px;text-align:center;font-size:8.5pt;color:#444}
-  @page{size:A4;margin:12mm 13mm 14mm}
+  .rodape{margin-top:16px;text-align:center;font-size:8pt;color:#444}
+
+  @page{
+    size:A4 portrait;
+    margin:10mm 12mm 12mm 12mm;
+  }
+
   @media print{
-    body{background:#fff}
-    .toolbar{display:none}
-    .pagina{width:auto;min-height:auto;margin:0;padding:0;box-shadow:none}
-    .cabecalho{margin-top:0}
-    .questao{break-inside:avoid-page;page-break-inside:avoid}
+    html,body{
+      background:#fff;
+      overflow:visible;
+      width:auto;
+    }
+    .toolbar{display:none!important}
+    .pagina{
+      width:auto!important;
+      max-width:none!important;
+      min-height:auto!important;
+      margin:0!important;
+      padding:0!important;
+      box-shadow:none!important;
+      overflow:visible!important;
+    }
+    .questao{
+      break-inside:avoid-page;
+      page-break-inside:avoid;
+      overflow:visible;
+    }
+    .conteudo, .conteudo pre, .conteudo table{
+      max-width:100%!important;
+    }
   }
 </style>
+
 </head>
 <body>
 <div class="toolbar"><button onclick="window.print()">Imprimir / Salvar em PDF</button></div>
